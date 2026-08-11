@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { AppLogger } from '../../common/logging/app-logger.js';
 import { SourceBackedKnowledgeRetriever } from '../../knowledge/retrieval/knowledge-retriever.service.js';
 import { QuestionPolicyValidator } from '../../policy/validators/question-policy.validator.js';
@@ -14,11 +14,12 @@ export interface AskQuestionResponse {
 @Injectable()
 export class QnaService {
   constructor(
-    private readonly policy: QuestionPolicyValidator,
+    @Inject(QuestionPolicyValidator) private readonly policy: QuestionPolicyValidator,
+    @Inject(SourceBackedKnowledgeRetriever)
     private readonly knowledge: SourceBackedKnowledgeRetriever,
-    private readonly router: DeterministicRouter,
-    private readonly responses: ResponseValidator,
-    private readonly logger: AppLogger,
+    @Inject(DeterministicRouter) private readonly router: DeterministicRouter,
+    @Inject(ResponseValidator) private readonly responses: ResponseValidator,
+    @Inject(AppLogger) private readonly logger: AppLogger,
   ) {}
   async ask(request: AskQuestionRequest): Promise<AskQuestionResponse> {
     this.logger.info('qna', 'request.received', { userId: request.userId });

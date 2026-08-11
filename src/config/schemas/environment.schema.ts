@@ -13,5 +13,6 @@ export const environmentSchema = z.object({
   GROQ_MODEL: z.string().min(1).optional(),
   CEREBRAS_MODEL: z.string().min(1).optional(),
   OPENROUTER_MODEL: z.string().min(1).optional(),
+  DEV_HTTP_PORT: z.coerce.number().int().min(1).max(65535).default(3000),
 });
 export type Environment = z.infer<typeof environmentSchema>;

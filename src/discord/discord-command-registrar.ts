@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { REST, Routes } from 'discord.js';
 import { CommandRegistry } from '../commands/command-registry.service.js';
 import { ConfigService } from '../config/config.service.js';
@@ -8,9 +8,9 @@ import { AppLogger } from '../common/logging/app-logger.js';
 @Injectable()
 export class DiscordCommandRegistrar {
   constructor(
-    private readonly config: ConfigService,
-    private readonly commands: CommandRegistry,
-    private readonly logger: AppLogger,
+    @Inject(ConfigService) private readonly config: ConfigService,
+    @Inject(CommandRegistry) private readonly commands: CommandRegistry,
+    @Inject(AppLogger) private readonly logger: AppLogger,
   ) {}
   async register(): Promise<void> {
     const {

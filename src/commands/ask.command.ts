@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { QnaService } from '../ai/qna/qna.service.js';
 import type { BotCommand, CommandContext } from './command.interface.js';
 @Injectable()
@@ -12,5 +12,5 @@ export class AskCommand implements BotCommand {
     });
     await context.reply(answer.answer);
   }
-  constructor(private readonly qna: QnaService) {}
+  constructor(@Inject(QnaService) private readonly qna: QnaService) {}
 }

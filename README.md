@@ -28,6 +28,21 @@ pnpm prepare
 
 `DISCORD_TOKEN` is optional: without it, the application starts and logs that Discord is disabled. With valid `DISCORD_TOKEN` and `DISCORD_CLIENT_ID`, it registers `/health` and `/ask question:<text>`. Set `DISCORD_GUILD_ID` to register to a development guild.
 
+## Development API testing
+
+Outside production, the application exposes a local-only development endpoint at `http://127.0.0.1:${DEV_HTTP_PORT:-3000}/dev/ask`. It exists for Postman and automated local validation; it is not a public API and is not started in production. When no real provider key is configured, a clearly labeled deterministic mock provider is selected in development/test only.
+
+Start the app with `pnpm dev`, then in Postman send a `POST` request to `http://127.0.0.1:3000/dev/ask` with `Content-Type: application/json` and this body:
+
+```json
+{
+  "question": "What does Example Club host?",
+  "userId": "postman-test"
+}
+```
+
+The sample response is `Example Club hosts coding workshops.`. Try an unrelated question to confirm the safe knowledge-unavailable response, or an instruction-override request to confirm deterministic policy rejection.
+
 Environment values are validated by Zod. `NODE_ENV` may be `development`, `test`, or `production`; all Discord identifiers and provider keys are optional. Never commit `.env`.
 
 ## Quality commands

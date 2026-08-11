@@ -4,7 +4,7 @@ import { SourceBackedKnowledgeRetriever } from './retrieval/knowledge-retriever.
 import { FileKnowledgeSource } from './sources/file-knowledge-source.js';
 @Module({
   providers: [
-    { provide: KNOWLEDGE_SOURCE, useClass: FileKnowledgeSource },
+    { provide: KNOWLEDGE_SOURCE, useFactory: () => new FileKnowledgeSource() },
     SourceBackedKnowledgeRetriever,
   ],
   exports: [SourceBackedKnowledgeRetriever],
