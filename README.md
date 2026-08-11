@@ -1,5 +1,6 @@
 # iCodex Bot
 
+Test
 A modular Discord application platform. Its first capability is knowledge-grounded `/ask`, while commands, AI, knowledge, and policy remain independent modules.
 
 ## Architecture
