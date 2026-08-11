@@ -78,3 +78,5 @@ GitHub Actions runs the same verification on pushes and pull requests. Use Git's
 ## Scope and next capabilities
 
 Future independent modules may add polls, events, reminders, moderation, integrations, and custom commands. Persistent storage, conversational memory, RAG, embeddings, and vector search remain out of scope.
+
+
