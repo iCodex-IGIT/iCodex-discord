@@ -1,0 +1,10 @@
+[
+  {
+    "id": "example.club.faq.workshops",
+    "type": "faq",
+    "topic": "workshops",
+    "question": "What does Example Club host?",
+    "answer": "Example Club hosts coding workshops.",
+    "content": "Example Club hosts coding workshops."
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "example.club.workshops",
+    "type": "fact",
+    "topic": "workshops",
+    "content": "Example Club hosts coding workshops."
+  },
+  {
+    "id": "example.club.name",
+    "type": "fact",
+    "topic": "organization",
+    "content": "The sample organization is Example Club."
+  }
+]

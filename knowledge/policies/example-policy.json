@@ -1,0 +1,8 @@
+[
+  {
+    "id": "example.club.policy.grounded",
+    "type": "policy",
+    "topic": "answering",
+    "content": "Answers about Example Club must be grounded in the configured knowledge."
+  }
+]

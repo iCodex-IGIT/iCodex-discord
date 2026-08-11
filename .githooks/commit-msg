@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+subject=$(sed -n '1p' "$1" | tr -d '\r')
+
+if [ ${#subject} -lt 12 ]; then
+  echo "Commit subject must be at least 12 characters."
+  exit 1
+fi
+
+if printf '%s' "$subject" | grep -Eq '^(fix|feat|chore|docs|test|refactor|build|ci):[[:space:]]*$'; then
+  echo "Commit subject must describe the change."
+  exit 1
+fi
